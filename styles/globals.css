@@ -121,17 +121,51 @@
 }
 
 @layer utilities {
-  @keyframes gradient {
+
+  /* breathing animation: gently changes background-size for a subtle pulse */
+  @keyframes breath {
     0%, 100% {
-      background-position: 0% 50%;
+      background-size: 190% 190%;
     }
+
     50% {
-      background-position: 100% 50%;
+      background-size: 200% 200%;
     }
   }
 
   .animate-gradient {
+    /* keep the gradient large so the pulse is subtle */
     background-size: 200% 200%;
-    animation: gradient 8s ease infinite;
+    animation: breath 8s ease-in-out infinite;
+  }
+
+  /* overlay breathing animation: animate the overlay opacity for a more visible "breath" */
+  @keyframes overlay-breath-light {
+    0%, 100% {
+      opacity: 0.02;
+    }
+
+    50% {
+      opacity: 0.18;
+    }
+  }
+
+  @keyframes overlay-breath-dark {
+    0%, 100% {
+      opacity: 0.01;
+    }
+
+    50% {
+      opacity: 0.08;
+    }
+  }
+
+  .overlay-breath {
+    /* stronger, slightly faster pulse so the effect is obvious */
+    animation: overlay-breath-light 6s ease-in-out infinite;
+  }
+
+  .dark .overlay-breath {
+    animation: overlay-breath-dark 6s ease-in-out infinite;
   }
 }

@@ -1,5 +1,11 @@
+import Link from 'next/link'
+
 const HomePage = () => {
-    return <div className="h-dvh bg-gray-100 grid place-items-center">HomePage</div>
+    return (
+        <div className="grid h-dvh place-items-center bg-gray-100">
+            <Link href="/sign-in">Sign in</Link>
+        </div>
+    )
 }
 
 export default HomePage
