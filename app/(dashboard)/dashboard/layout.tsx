@@ -1,13 +1,13 @@
-import { AppSidebar } from '@/components/nav/sidebar'
-import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar'
+import DashboardHeader from '@/components/navigations/dashboard-header'
 
 const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
     return (
-        <SidebarProvider style={{ '--sidebar-width': '19rem' } as React.CSSProperties}>
-            <AppSidebar />
+        <div className="min-h-dvh">
+            {/* Fixed Header */}
+            <DashboardHeader />
 
-            <SidebarInset className='flex flex-1 flex-col gap-4 p-4'>{children}</SidebarInset>
-        </SidebarProvider>
+            <main className="container pt-20">{children}</main>
+        </div>
     )
 }
 

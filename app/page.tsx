@@ -1,11 +1,4 @@
-import Link from 'next/link'
+import { redirect } from 'next/navigation'
 
-const HomePage = () => {
-    return (
-        <div className="grid h-dvh place-items-center bg-gray-100">
-            <Link href="/sign-in">Sign in</Link>
-        </div>
-    )
-}
-
+const HomePage = () => redirect('/sign-in')
 export default HomePage
